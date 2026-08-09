@@ -41,7 +41,7 @@ pub async fn config(
         // Version history:
         // - Individual cipher key encryption: 2024.2.0
         // - Mobile app support for MasterPasswordUnlockData: 2025.8.0
-        "version": "2025.12.0",
+        "version": "2026.6.0",
         "gitHash": "5d84f176",
         "server": {
           "name": "Vaultwarden",
@@ -49,12 +49,15 @@ pub async fn config(
         },
         "settings": {
             "disableUserRegistration": disable_user_registration,
+            // When enabled, this setting signals to clients that onboarding interstitials
+            // (post-login welcome dialogs, extension install prompts, setup extension redirects, and premium upsell modals) should be suppressed
+            "suppressOnboardingInterstitials": false,
         },
         "environment": {
           "vault": domain,
           "api": format!("{domain}/api"),
           "identity": format!("{domain}/identity"),
-          "notifications": format!(""),
+          "notifications": format!("{domain}/notifications"),
           "sso": format!(""),
           "cloudRegion": null,
         },
@@ -64,9 +67,14 @@ pub async fn config(
           "vapidPublicKey": null
         },
         "featureStates": {
-            // "duo-redirect": true,
-            // "flexible-collections-v-1": false
+            "pm-19051-send-email-verification": false,
+            "pm-19148-innovation-archive": true,
+            "cxp-import-mobile": true,
+            "cxp-export-mobile": true,
         },
+        // Not supported right now; clients use this to detect servers that require
+        // additional work to establish a connection.
+        "communication": null,
         "object": "config",
     }))
 }
